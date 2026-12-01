@@ -448,6 +448,8 @@
     if (particles) particles.frame(t);
     if (city) city.frame(t);
     timelineFrame(t);
+    shortFrame();
+    vfxFrame(t);
 
     const max = Math.max(1, document.documentElement.scrollHeight - vh);
     bar.style.transform = `scaleX(${clamp(y / max)})`;
@@ -560,35 +562,131 @@
 
   /* ---------- Service screens ---------- */
   (function initServiceScreens() {
-    // only animate the little screens while they are on screen
+    // only animate the little screens (and play their videos) while they are on screen
     const cards = $$('.svc');
+    const setLive = (card, on) => {
+      card.classList.toggle('is-live', on);
+      $$('.svc-video', card).forEach((v) => {
+        if (REDUCED) return; // reduced motion: the poster frame stays
+        if (on) { const p = v.play(); if (p) p.catch(() => {}); } else v.pause();
+      });
+    };
     if ('IntersectionObserver' in window) {
-      const io = new IntersectionObserver((ens) => ens.forEach((en) => en.target.classList.toggle('is-live', en.isIntersecting)), { threshold: 0.1 });
+      const io = new IntersectionObserver((ens) => ens.forEach((en) => setLive(en.target, en.isIntersecting)), { threshold: 0.1 });
       cards.forEach((c) => io.observe(c));
-    } else cards.forEach((c) => c.classList.add('is-live'));
-
-    // audio waveform on the timeline's A1 track
-    const wave = $('.tl__wave');
-    if (wave) {
-      const r = rng(11), n = 150; let d = '';
-      for (let i = 0; i < n; i++) {
-        const env = 0.3 + 0.7 * Math.abs(Math.sin(i * 0.09) * Math.cos(i * 0.023));
-        const h = Math.max(0.06, env * (0.35 + 0.65 * r()));
-        d += `M${((i + 0.5) * (400 / n)).toFixed(1)} ${(20 - h * 18).toFixed(1)}v${(h * 36).toFixed(1)}`;
-      }
-      wave.innerHTML = `<svg viewBox="0 0 400 40" preserveAspectRatio="none"><path d="${d}" stroke="currentColor" stroke-width="1.3" fill="none"/></svg>`;
-    }
+    } else cards.forEach((c) => setLive(c, true));
   })();
-  const tlCard = $('.svc--long'), tlHead = $('.tl__head'), tlTc = $('.tl__tc');
+
+  /* ---- service screens, per frame: timeline playhead, phone story bars, VFX shot cycle ---- */
   const pad = (n) => String(n).padStart(2, '0');
-  let tcLast = '';
+  const svcLive = (el) => el && el.classList.contains('is-live');
+
+  // YouTube & long-form: the real timeline scrolls under a running playhead (like Premiere's auto-scroll)
+  const tl = (() => {
+    const card = $('.svc--long'), view = $('.tlx'), strip = $('.tlx__strip'), tc = $('.tl__tc'), cut = $('.tlx__cut');
+    if (!card || !view) return null;
+    const IMG_RATIO = 795 / 205;
+    const s = { card, view, strip, tc, cut, vw: 0, sw: 0, last: '', lastP: 0, cutT: 0 };
+    const measure = () => {
+      const vw = view.clientWidth, vh = view.clientHeight;
+      s.vw = vw;
+      s.sw = Math.max(vw, (vh - 14) * IMG_RATIO); // the strip keeps the screenshot's proportions
+      strip.style.setProperty('--sw', `${s.sw.toFixed(1)}px`);
+    };
+    measure();
+    if ('ResizeObserver' in window) new ResizeObserver(measure).observe(view);
+    return s;
+  })();
+  const CUTS = [0.12, 0.31, 0.47, 0.66, 0.83];
   function timelineFrame(t) {
-    if (!tlCard || REDUCED || !tlCard.classList.contains('is-live')) return;
-    const p = (t % 14) / 14;
-    tlHead.style.setProperty('--p', p.toFixed(4));
+    if (!tl || REDUCED || !svcLive(tl.card)) return;
+    const LOOP = 16, p = (t % LOOP) / LOOP;
+    const hx = p * tl.sw, sx = -(tl.sw - tl.vw) * p;
+    tl.strip.style.setProperty('--hx', `${hx.toFixed(1)}px`);
+    tl.strip.style.setProperty('--sx', `${sx.toFixed(1)}px`);
+    // a "cut" pops each time the playhead crosses an edit point
+    if (p < tl.lastP) tl.lastP = 0; // looped
+    if (CUTS.some((c) => tl.lastP < c && p >= c)) {
+      tl.cut.style.setProperty('--cx', `${(hx + sx).toFixed(1)}px`);
+      tl.cut.classList.add('is-on');
+      clearTimeout(tl.cutT); tl.cutT = setTimeout(() => tl.cut.classList.remove('is-on'), 650);
+    }
+    tl.lastP = p;
     const secs = p * 1122; // an 18:42 cut
     const tc = `00:${pad(Math.floor(secs / 60))}:${pad(Math.floor(secs) % 60)}:${pad(Math.floor((secs % 1) * 24))}`;
-    if (tc !== tcLast) { tlTc.textContent = tc; tcLast = tc; }
+    if (tc !== tl.last) { tl.tc.textContent = tc; tl.last = tc; }
+  }
+
+  // Short-form: plays like stories — one clip per bar, a quick cut to the next when it ends
+  const story = (() => {
+    const card = $('.svc--short'), phone = $('.phone'), vids = $$('.phone__video'), bars = $$('.phone__bars i');
+    if (!card || !vids.length) return null;
+    const s = { card, phone, vids, bars, i: 0, playing: false, cutT: 0 };
+    const warm = (v) => { if (v.preload !== 'auto') { v.preload = 'auto'; v.load(); } };
+    s.play = () => { const v = vids[s.i]; const p = v.play(); if (p) p.catch(() => {}); warm(vids[(s.i + 1) % vids.length]); };
+    s.go = (i) => {
+      const prev = vids[s.i];
+      prev.pause(); prev.classList.remove('is-on');
+      s.i = i;
+      const v = vids[i];
+      try { v.currentTime = 0; } catch (e) { /* not loaded yet */ }
+      v.classList.add('is-on');
+      phone.classList.remove('is-cut'); void phone.offsetWidth; phone.classList.add('is-cut');
+      clearTimeout(s.cutT); s.cutT = setTimeout(() => phone.classList.remove('is-cut'), 320);
+      if (s.playing) s.play();
+    };
+    vids.forEach((v, k) => v.addEventListener('ended', () => { if (k === s.i) s.go((s.i + 1) % vids.length); }));
+    return s;
+  })();
+  function shortFrame() {
+    if (!story || REDUCED) return;
+    const live = svcLive(story.card);
+    if (live !== story.playing) { story.playing = live; if (live) story.play(); else story.vids[story.i].pause(); }
+    if (!live) return;
+    const v = story.vids[story.i], f = v.duration ? clamp(v.currentTime / v.duration) : 0;
+    story.bars.forEach((b, k) => b.style.setProperty('--b', k < story.i ? '1' : k === story.i ? f.toFixed(3) : '0'));
+  }
+
+  // VFX: cycle the shots with a glitch cut; the tracker + light lock onto each shot's effect
+  const vfx = (() => {
+    const vis = $('.vis-vfx');
+    if (!vis) return null;
+    const s = { vis, card: vis.closest('.svc'), shots: $$('.shot', vis), dots: $$('.vfx__dots i', vis), id: $('.vfx__id', vis), i: 0, next: 0, glitchT: 0 };
+    // map a point in the 16:9 image to the card (the image is cropped with object-fit: cover)
+    s.focus = () => {
+      const sh = s.shots[s.i], w = vis.clientWidth, h = vis.clientHeight;
+      if (!w || !h) return;
+      const sc = Math.max(w / 1280, h / 720), dw = 1280 * sc, dh = 720 * sc;
+      const px = ((+sh.dataset.fx / 100) * dw - (dw - w) / 2) / w * 100;
+      const py = ((+sh.dataset.fy / 100) * dh - (dh - h) / 2) / h * 100;
+      vis.style.setProperty('--px', `${clamp(px, 8, 92).toFixed(2)}%`);
+      vis.style.setProperty('--py', `${clamp(py, 12, 88).toFixed(2)}%`);
+      vis.style.setProperty('--glow', sh.dataset.glow || '120, 200, 255');
+      sh.style.setProperty('--ox', `${px.toFixed(2)}%`);
+      sh.style.setProperty('--oy', `${py.toFixed(2)}%`);
+    };
+    s.show = (i) => {
+      // the outgoing shot keeps its push-in going while it fades (no jump back)
+      const out = s.shots[s.i];
+      out.classList.add('is-out'); out.classList.remove('is-on');
+      setTimeout(() => out.classList.remove('is-out'), 650);
+      s.i = i;
+      s.shots[i].classList.add('is-on');
+      s.dots.forEach((d, k) => d.classList.toggle('is-on', k === i));
+      if (s.id) s.id.textContent = `SH0${i + 1}0`;
+      s.focus();
+      vis.classList.remove('is-glitch'); void vis.offsetWidth; vis.classList.add('is-glitch');
+      clearTimeout(s.glitchT); s.glitchT = setTimeout(() => vis.classList.remove('is-glitch'), 720);
+    };
+    s.focus();
+    if ('ResizeObserver' in window) new ResizeObserver(() => s.focus()).observe(vis);
+    return s;
+  })();
+  function vfxFrame(t) {
+    if (!vfx || REDUCED || !svcLive(vfx.card)) return;
+    const HOLD = 2.2; // seconds on each shot
+    if (!vfx.next) vfx.next = t + HOLD;
+    if (t >= vfx.next) { vfx.next = t + HOLD; vfx.show((vfx.i + 1) % vfx.shots.length); }
   }
 
   /* =========================================================

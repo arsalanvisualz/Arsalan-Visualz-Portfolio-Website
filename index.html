@@ -127,9 +127,10 @@
         <article class="svc svc--short" data-reveal>
           <div class="svc__visual vis-short" aria-hidden="true">
             <div class="phone">
-              <div class="phone__clip phone__clip--1"><b>WAIT</b></div>
-              <div class="phone__clip phone__clip--2"><b>FOR</b></div>
-              <div class="phone__clip phone__clip--3"><b class="hl">IT.</b></div>
+              <!-- three edits, one per story bar: each plays a quick highlight, then cuts to the next -->
+              <video class="phone__video is-on" src="assets/services/short-1.mp4" poster="assets/services/short-1.webp" muted playsinline preload="none" disablepictureinpicture tabindex="-1"></video>
+              <video class="phone__video" src="assets/services/short-2.mp4" poster="assets/services/short-2.webp" muted playsinline preload="none" disablepictureinpicture tabindex="-1"></video>
+              <video class="phone__video" src="assets/services/short-3.mp4" poster="assets/services/short-3.webp" muted playsinline preload="none" disablepictureinpicture tabindex="-1"></video>
               <div class="phone__bars"><i></i><i></i><i></i></div>
               <span class="phone__handle mono">@arsalan_visualz</span>
             </div>
@@ -145,13 +146,19 @@
 
         <article class="svc svc--long" data-reveal>
           <div class="svc__visual vis-long" aria-hidden="true">
-            <div class="tl__top mono"><span class="tl__name">Story_Edit_v3</span><span class="tl__tc">00:06:00:00</span></div>
-            <div class="tl">
-              <div class="tl__ruler"></div>
-              <div class="tl__track"><b class="mono">V2</b><span class="clip clip--g" style="left:4%;width:13%">Title</span><span class="clip clip--g" style="left:39%;width:15%">Lower third</span><span class="clip clip--g" style="left:76%;width:10%">Zoom</span></div>
-              <div class="tl__track"><b class="mono">V1</b><span class="clip clip--v" style="left:0;width:22%">A-roll</span><span class="clip clip--b" style="left:22.4%;width:11.6%">B-roll</span><span class="clip clip--v" style="left:34.4%;width:23.6%">A-roll</span><span class="clip clip--b" style="left:58.4%;width:11.6%">B-roll</span><span class="clip clip--v" style="left:70.4%;width:29.6%">A-roll</span></div>
-              <div class="tl__track"><b class="mono">A1</b><span class="tl__wave"></span></div>
-              <i class="tl__head"></i>
+            <div class="tl__top mono"><span class="tl__name">Story_Edit_v3</span><span class="tl__tc">00:00:00:00</span></div>
+            <!-- the real edit: the timeline scrolls under a running playhead, clips light up as it passes -->
+            <div class="tlx">
+              <div class="tlx__strip">
+                <div class="tlx__ruler"></div>
+                <div class="tlx__tracks">
+                  <img class="tlx__img" src="assets/services/timeline.webp" alt="" width="795" height="205" loading="lazy" decoding="async">
+                  <img class="tlx__img tlx__img--done" src="assets/services/timeline.webp" alt="" width="795" height="205" loading="lazy" decoding="async">
+                  <img class="tlx__img tlx__img--lit" src="assets/services/timeline.webp" alt="" width="795" height="205" loading="lazy" decoding="async">
+                </div>
+                <i class="tlx__head"></i>
+              </div>
+              <span class="tlx__cut mono">Cut</span>
             </div>
           </div>
           <div class="svc__body">
@@ -162,25 +169,15 @@
         </article>
 
         <article class="svc svc--vfx" data-reveal>
+          <!-- three finished shots: slow push-in, a glitch cut between them, a tracker locking onto each effect -->
           <div class="svc__visual vis-vfx" aria-hidden="true">
-            <svg class="plate" viewBox="0 0 640 300" preserveAspectRatio="xMidYMid slice">
-              <defs>
-                <linearGradient id="vSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#060304"/><stop offset=".55" stop-color="#2a0609"/><stop offset=".72" stop-color="#8f1119"/><stop offset=".73" stop-color="#120304"/><stop offset="1" stop-color="#070203"/></linearGradient>
-                <radialGradient id="vSun"><stop offset="0" stop-color="#ffd2c2"/><stop offset=".3" stop-color="#ff5a3c"/><stop offset=".7" stop-color="rgba(255,30,45,.25)"/><stop offset="1" stop-color="rgba(255,30,45,0)"/></radialGradient>
-              </defs>
-              <rect width="640" height="300" fill="url(#vSky)"/>
-              <circle cx="430" cy="200" r="110" fill="url(#vSun)"/>
-              <path d="M0 219 L70 196 L130 210 L190 188 L300 214 L380 200 L470 212 L560 190 L640 206 L640 300 L0 300Z" fill="#0b0304"/>
-              <g transform="translate(176 0)">
-              <g fill="#050102"><circle cx="230" cy="118" r="15"/><path d="M216 140 Q230 134 244 140 L258 150 Q262 156 260 175 L256 219 L204 219 L200 175 Q198 156 202 150Z"/></g>
-              <path class="roto" d="M230 97 C249 97 253 114 248 128 L263 143 C271 152 269 170 267 190 L263 222 L197 222 L193 190 C191 170 189 152 197 143 L212 128 C207 114 211 97 230 97Z"/>
-              <g class="roto__pts"><rect x="227" y="94" width="6" height="6"/><rect x="245" y="125" width="6" height="6"/><rect x="260" y="140" width="6" height="6"/><rect x="264" y="187" width="6" height="6"/><rect x="260" y="219" width="6" height="6"/><rect x="194" y="219" width="6" height="6"/><rect x="190" y="187" width="6" height="6"/><rect x="194" y="140" width="6" height="6"/><rect x="209" y="125" width="6" height="6"/></g>
-              </g>
-            </svg>
-            <span class="trk" style="--x:13%;--y:26%;--d:0s"><b class="mono">T1</b></span>
-            <span class="trk" style="--x:80%;--y:22%;--d:-1.3s"><b class="mono">T2</b></span>
-            <span class="trk" style="--x:88%;--y:78%;--d:-2.6s"><b class="mono">T3</b></span>
-            <span class="trk" style="--x:9%;--y:80%;--d:-3.9s"><b class="mono">T4</b></span>
+            <figure class="shot is-on" data-fx="50" data-fy="40" data-glow="255,130,50"><img src="assets/services/vfx-1.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"></figure>
+            <figure class="shot" data-fx="44" data-fy="21.5" data-glow="150,215,255"><img src="assets/services/vfx-2.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"></figure>
+            <figure class="shot" data-fx="55" data-fy="40" data-glow="255,120,220"><img src="assets/services/vfx-3.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"></figure>
+            <i class="vfx__pulse"></i>
+            <span class="reticle"><b class="mono">TRK 01</b></span>
+            <span class="vfx__id mono">SH010</span>
+            <span class="vfx__dots"><i class="is-on"></i><i></i><i></i></span>
             <span class="chip chip--c mono">Track · Solved</span>
           </div>
           <div class="svc__body">
@@ -192,9 +189,10 @@
 
         <article class="svc svc--grade" data-reveal>
           <div class="svc__visual vis-grade" aria-hidden="true">
+            <!-- real footage: the left of the wipe is shown as flat log, the right is the final grade -->
             <div class="grade">
-              <div class="grade__img grade__img--log"></div>
-              <div class="grade__img grade__img--final"></div>
+              <video class="grade__video svc-video" src="assets/services/grade.mp4" poster="assets/services/grade.webp" muted loop playsinline preload="none" disablepictureinpicture tabindex="-1"></video>
+              <div class="grade__log"></div>
               <i class="grade__wipe"></i>
               <span class="grade__tag mono">Log</span>
               <span class="grade__tag grade__tag--r mono">Graded</span>
