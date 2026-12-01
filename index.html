@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Arsalan Visualz — Video Editor &amp; VFX Artist</title>
+  <meta name="description" content="Arsalan Visualz — editing &amp; VFX for creators. Video editing, visual effects and color grading for Reels, Shorts and YouTube.">
+  <meta name="theme-color" content="#0a0708">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Arsalan Visualz — Editing &amp; VFX for creators">
+  <meta property="og:description" content="You shoot it. I make it cinematic.">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:ital,wdth,wght@1,100..125,600..900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="style.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Arsalan",
+    "alternateName": "Arsalan Visualz",
+    "jobTitle": "Video Editor & VFX Artist",
+    "email": "mailto:arsalanvisuals@gmail.com",
+    "sameAs": ["https://www.instagram.com/arsalan_visualz/", "https://www.youtube.com/@ArsalanVisualz"]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- ambient background: slow red light, dust, layout guides, grain + cursor glow -->
+  <div class="ambient" aria-hidden="true"><i class="ambient__a"></i><i class="ambient__b"></i><i class="ambient__c"></i><i class="ambient__d"></i><i class="leak leak--1"></i><i class="leak leak--2"></i></div>
+  <div class="stars" aria-hidden="true"></div>
+  <div class="guides" aria-hidden="true"></div>
+  <div class="glow" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="progress" aria-hidden="true"><span></span></div>
+  <div class="cursor" aria-hidden="true"><span class="cursor__ring"><span class="cursor__label"></span></span><span class="cursor__dot"></span></div>
+
+  <header class="nav">
+    <a class="nav__logo" href="#top" aria-label="Arsalan Visualz, back to top">
+      <img src="assets/brand/logo.png" alt="Arsalan Visualz" width="356" height="130">
+      <span class="logo-ghost logo-ghost--r" aria-hidden="true"></span>
+      <span class="logo-ghost logo-ghost--c" aria-hidden="true"></span>
+    </a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#work">Work</a>
+    </nav>
+    <div class="nav__right">
+      <a class="btn btn--sm btn--ghost nav__cta" href="#contact">Let's talk</a>
+      <button class="nav__burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <div class="menu" id="menu" aria-hidden="true">
+    <nav aria-label="Mobile">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#work">Work</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <p class="menu__socials">
+      <a href="https://www.instagram.com/arsalan_visualz/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.youtube.com/@ArsalanVisualz" target="_blank" rel="noopener">YouTube</a>
+      <a href="mailto:arsalanvisuals@gmail.com">Email</a>
+    </p>
+  </div>
+
+  <main id="main">
+
+    <!-- HERO: the name is built from particles that gather out of drifting embers -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <!-- light from above + a glowing red horizon below the name -->
+      <div class="hero__sky" aria-hidden="true"><i class="hero__beam"></i><i class="hero__aurora"></i><i class="hero__horizon"></i></div>
+      <canvas class="hero__canvas" aria-hidden="true"></canvas>
+      <div class="hero__content">
+        <h1 class="hero__title" id="hero-title"><span>Arsalan</span> <span>Visualz</span></h1>
+        <div class="hero__space" aria-hidden="true"></div>
+        <p class="hero__one mono">Video editor &amp; VFX artist</p>
+        <p class="hero__tag">You shoot it. <em>I make it cinematic.</em></p>
+        <div class="hero__ctas">
+          <a class="btn btn--primary magnetic" href="https://www.instagram.com/arsalan_visualz/" target="_blank" rel="noopener">
+            DM me on Instagram
+            <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn--ghost" href="#work">See my work</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about section" id="about" aria-labelledby="about-title">
+      <figure class="about__photo" data-reveal>
+        <img src="assets/img/arsalan-cutout.webp" alt="Arsalan, video editor and VFX artist" width="760" height="1290" loading="lazy">
+      </figure>
+      <div class="about__body">
+        <p class="kicker mono" data-reveal>About</p>
+        <h2 class="h2" id="about-title" data-reveal>Hey, I'm <span class="glitch red" data-text="Arsalan.">Arsalan.</span></h2>
+        <p class="about__lead" data-reveal>I edit videos and build visual effects for creators and brands. For more than 5 years I've been turning raw footage into videos people actually stop and watch.</p>
+        <p class="about__text" data-reveal>It started with a laptop, free tutorials and one question: how do movies make the impossible look real? Since then it's been editing, tracking, rotoscoping, compositing and color, one project at a time.</p>
+        <dl class="facts" data-reveal>
+          <div><dt class="mono">Experience</dt><dd>5+ years</dd></div>
+          <div><dt class="mono">Focus</dt><dd>Editing &amp; VFX</dd></div>
+          <div><dt class="mono">Works with</dt><dd>Creators &amp; brands</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- WHAT I DO -->
+    <section class="services section" id="services" aria-labelledby="services-title">
+      <header class="head head--center">
+        <span class="spark" aria-hidden="true"></span>
+        <p class="kicker mono" data-reveal>Services</p>
+        <h2 class="h2" id="services-title" data-reveal>What I <span class="glitch red" data-text="do.">do.</span></h2>
+        <p class="head__note" data-reveal>Editing, effects and finishing for creators and brands. Pick one, or hand me the whole project.</p>
+      </header>
+
+      <!-- each card is a little screen from the edit suite -->
+      <div class="services__list">
+        <article class="svc svc--short" data-reveal>
+          <div class="svc__visual vis-short" aria-hidden="true">
+            <div class="phone">
+              <div class="phone__clip phone__clip--1"><b>WAIT</b></div>
+              <div class="phone__clip phone__clip--2"><b>FOR</b></div>
+              <div class="phone__clip phone__clip--3"><b class="hl">IT.</b></div>
+              <div class="phone__bars"><i></i><i></i><i></i></div>
+              <span class="phone__handle mono">@arsalan_visualz</span>
+            </div>
+            <span class="chip chip--a mono">9:16</span>
+            <span class="chip chip--b mono">Hook · 0:01</span>
+          </div>
+          <div class="svc__body">
+            <p class="svc__tags mono">Reels · Shorts · TikTok</p>
+            <h3 class="svc__title">Short-form edits</h3>
+            <p class="svc__text">Strong hooks, clean captions and pacing that keeps people watching to the last second.</p>
+          </div>
+        </article>
+
+        <article class="svc svc--long" data-reveal>
+          <div class="svc__visual vis-long" aria-hidden="true">
+            <div class="tl__top mono"><span class="tl__name">Story_Edit_v3</span><span class="tl__tc">00:06:00:00</span></div>
+            <div class="tl">
+              <div class="tl__ruler"></div>
+              <div class="tl__track"><b class="mono">V2</b><span class="clip clip--g" style="left:4%;width:13%">Title</span><span class="clip clip--g" style="left:39%;width:15%">Lower third</span><span class="clip clip--g" style="left:76%;width:10%">Zoom</span></div>
+              <div class="tl__track"><b class="mono">V1</b><span class="clip clip--v" style="left:0;width:22%">A-roll</span><span class="clip clip--b" style="left:22.4%;width:11.6%">B-roll</span><span class="clip clip--v" style="left:34.4%;width:23.6%">A-roll</span><span class="clip clip--b" style="left:58.4%;width:11.6%">B-roll</span><span class="clip clip--v" style="left:70.4%;width:29.6%">A-roll</span></div>
+              <div class="tl__track"><b class="mono">A1</b><span class="tl__wave"></span></div>
+              <i class="tl__head"></i>
+            </div>
+          </div>
+          <div class="svc__body">
+            <p class="svc__tags mono">YouTube · Podcasts · Vlogs</p>
+            <h3 class="svc__title">YouTube &amp; long-form</h3>
+            <p class="svc__text">Story-driven edits with B-roll, graphics and sound design that make longer videos easy to watch.</p>
+          </div>
+        </article>
+
+        <article class="svc svc--vfx" data-reveal>
+          <div class="svc__visual vis-vfx" aria-hidden="true">
+            <svg class="plate" viewBox="0 0 640 300" preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <linearGradient id="vSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#060304"/><stop offset=".55" stop-color="#2a0609"/><stop offset=".72" stop-color="#8f1119"/><stop offset=".73" stop-color="#120304"/><stop offset="1" stop-color="#070203"/></linearGradient>
+                <radialGradient id="vSun"><stop offset="0" stop-color="#ffd2c2"/><stop offset=".3" stop-color="#ff5a3c"/><stop offset=".7" stop-color="rgba(255,30,45,.25)"/><stop offset="1" stop-color="rgba(255,30,45,0)"/></radialGradient>
+              </defs>
+              <rect width="640" height="300" fill="url(#vSky)"/>
+              <circle cx="430" cy="200" r="110" fill="url(#vSun)"/>
+              <path d="M0 219 L70 196 L130 210 L190 188 L300 214 L380 200 L470 212 L560 190 L640 206 L640 300 L0 300Z" fill="#0b0304"/>
+              <g transform="translate(176 0)">
+              <g fill="#050102"><circle cx="230" cy="118" r="15"/><path d="M216 140 Q230 134 244 140 L258 150 Q262 156 260 175 L256 219 L204 219 L200 175 Q198 156 202 150Z"/></g>
+              <path class="roto" d="M230 97 C249 97 253 114 248 128 L263 143 C271 152 269 170 267 190 L263 222 L197 222 L193 190 C191 170 189 152 197 143 L212 128 C207 114 211 97 230 97Z"/>
+              <g class="roto__pts"><rect x="227" y="94" width="6" height="6"/><rect x="245" y="125" width="6" height="6"/><rect x="260" y="140" width="6" height="6"/><rect x="264" y="187" width="6" height="6"/><rect x="260" y="219" width="6" height="6"/><rect x="194" y="219" width="6" height="6"/><rect x="190" y="187" width="6" height="6"/><rect x="194" y="140" width="6" height="6"/><rect x="209" y="125" width="6" height="6"/></g>
+              </g>
+            </svg>
+            <span class="trk" style="--x:13%;--y:26%;--d:0s"><b class="mono">T1</b></span>
+            <span class="trk" style="--x:80%;--y:22%;--d:-1.3s"><b class="mono">T2</b></span>
+            <span class="trk" style="--x:88%;--y:78%;--d:-2.6s"><b class="mono">T3</b></span>
+            <span class="trk" style="--x:9%;--y:80%;--d:-3.9s"><b class="mono">T4</b></span>
+            <span class="chip chip--c mono">Track · Solved</span>
+          </div>
+          <div class="svc__body">
+            <p class="svc__tags mono">Compositing · Tracking · CGI</p>
+            <h3 class="svc__title">VFX shots</h3>
+            <p class="svc__text">Green screen, roto, motion tracking, cleanup and CGI that sits in the shot like it was filmed.</p>
+          </div>
+        </article>
+
+        <article class="svc svc--grade" data-reveal>
+          <div class="svc__visual vis-grade" aria-hidden="true">
+            <div class="grade">
+              <div class="grade__img grade__img--log"></div>
+              <div class="grade__img grade__img--final"></div>
+              <i class="grade__wipe"></i>
+              <span class="grade__tag mono">Log</span>
+              <span class="grade__tag grade__tag--r mono">Graded</span>
+            </div>
+            <div class="wheels">
+              <span class="wheel"><span class="wheel__disc"><i></i></span><b class="mono">Lift</b></span>
+              <span class="wheel"><span class="wheel__disc"><i></i></span><b class="mono">Gamma</b></span>
+              <span class="wheel"><span class="wheel__disc"><i></i></span><b class="mono">Gain</b></span>
+            </div>
+          </div>
+          <div class="svc__body">
+            <p class="svc__tags mono">Grading · Sound · Delivery</p>
+            <h3 class="svc__title">Color &amp; finish</h3>
+            <p class="svc__text">Cinematic grading, sound polish and delivery in every format and aspect ratio you need.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SELECTED WORK -->
+    <section class="work section" id="work" aria-labelledby="work-title">
+      <header class="head head--center">
+        <span class="spark" aria-hidden="true"></span>
+        <p class="kicker mono" data-reveal>Portfolio</p>
+        <h2 class="h2" id="work-title" data-reveal>Selected <span class="glitch red" data-text="work.">work.</span></h2>
+        <p class="head__note" data-reveal>Recent edits and 3D effects shots. Hover to preview, click to watch.</p>
+      </header>
+
+      <!--
+        Each card: data-video = short muted preview loop (plays on hover / in view)
+                   data-yt    = YouTube video id (opens in the lightbox on click)
+        Previews + posters live in assets/work/ (cut from Media/Portfolio Videos).
+      -->
+      <div class="reel">
+        <article class="item item--wide" data-video="assets/work/dear-bruce.mp4" data-yt="Ig6m3YUMXhg" data-cursor="Play" tabindex="0" role="button" aria-label="Watch Dear Bruce" data-reveal>
+          <div class="item__media"><img src="assets/work/dear-bruce.jpg" alt="" width="1920" height="1080" loading="lazy" decoding="async"></div>
+          <div class="item__meta"><p class="item__kick mono">Featured</p><h3>Dear Bruce</h3><span>3D animation · Blender CGI</span></div>
+        </article>
+
+        <div class="shorts__head" data-reveal>
+          <p class="mono">Shorts &amp; Reels</p>
+          <p class="mono shorts__hint" aria-hidden="true">Swipe →</p>
+        </div>
+        <div class="shorts">
+          <article class="item item--tall" data-video="assets/work/400z.mp4" data-yt="4pm7kLqhOeY" data-cursor="Play" tabindex="0" role="button" aria-label="Watch 400Z: Full Throttle" data-reveal>
+            <div class="item__media"><img src="assets/work/400z.jpg" alt="" width="720" height="1280" loading="lazy" decoding="async"></div>
+            <div class="item__meta"><h3>400Z: Full Throttle</h3><span>Car edit · 3D VFX</span></div>
+          </article>
+          <article class="item item--tall" data-video="assets/work/jaguar.mp4" data-yt="Qw_rgilDmgA" data-cursor="Play" tabindex="0" role="button" aria-label="Watch Jaguar, Reimagined" data-reveal>
+            <div class="item__media"><img src="assets/work/jaguar.jpg" alt="" width="720" height="1280" loading="lazy" decoding="async"></div>
+            <div class="item__meta"><h3>Jaguar, Reimagined</h3><span>3D VFX · CGI car reveal</span></div>
+          </article>
+          <article class="item item--tall" data-video="assets/work/forest.mp4" data-yt="MyVIfSwu9H0" data-cursor="Play" tabindex="0" role="button" aria-label="Watch Into the Dark Forest" data-reveal>
+            <div class="item__media"><img src="assets/work/forest.jpg" alt="" width="720" height="1280" loading="lazy" decoding="async"></div>
+            <div class="item__meta"><h3>Into the Dark Forest</h3><span>3D VFX · Blender environment</span></div>
+          </article>
+          <article class="item item--tall" data-video="assets/work/legion.mp4" data-yt="-FIpevrM32U" data-cursor="Play" tabindex="0" role="button" aria-label="Watch Legion: Built for Tomorrow" data-reveal>
+            <div class="item__media"><img src="assets/work/legion.jpg" alt="" width="720" height="1280" loading="lazy" decoding="async"></div>
+            <div class="item__meta"><h3>Legion: Built for Tomorrow</h3><span>Lenovo Legion · 3D product VFX</span></div>
+          </article>
+          <article class="item item--tall" data-video="assets/work/contest.mp4" data-yt="lQZSNRlUr1Q" data-cursor="Play" tabindex="0" role="button" aria-label="Watch DJordanMedia Contest Edit" data-reveal>
+            <div class="item__media"><img src="assets/work/contest.jpg" alt="" width="720" height="1280" loading="lazy" decoding="async"></div>
+            <div class="item__meta"><h3>DJordanMedia Contest Edit</h3><span>Contest entry · Edit + VFX</span></div>
+          </article>
+        </div>
+
+        <article class="item item--wide" data-video="assets/work/environments.mp4" data-yt="UJr0R9_Dqj4" data-cursor="Play" tabindex="0" role="button" aria-label="Watch Realistic Environments in Blender" data-reveal>
+          <div class="item__media"><img src="assets/work/environments.jpg" alt="" width="1920" height="888" loading="lazy" decoding="async"></div>
+          <div class="item__meta"><p class="item__kick mono">3D CGI</p><h3>Realistic Environments in Blender</h3><span>3D environments · Blender CGI</span></div>
+        </article>
+      </div>
+
+      <p class="work__more" data-reveal>
+        <a class="btn btn--ghost" href="https://www.youtube.com/@ArsalanVisualz" target="_blank" rel="noopener">More on YouTube ↗</a>
+        <a class="btn btn--ghost" href="https://www.instagram.com/arsalan_visualz/" target="_blank" rel="noopener">More on Instagram ↗</a>
+      </p>
+    </section>
+
+    <!-- TOOLS -->
+    <section class="tools section" aria-labelledby="tools-title">
+      <h2 class="tools__title" id="tools-title" data-reveal>The <em>tools</em> I work in</h2>
+      <ul class="tools__list">
+        <li class="tool" data-reveal>
+          <span class="tool__logo tool__logo--wide"><img src="assets/logos/nuke.svg" alt="" width="120" height="36" loading="lazy"></span>
+          <span class="tool__name">Nuke</span><span class="tool__role">Compositing</span>
+        </li>
+        <li class="tool" data-reveal>
+          <span class="tool__logo"><img src="assets/logos/after-effects.svg" alt="" width="64" height="62" loading="lazy"></span>
+          <span class="tool__name">After Effects</span><span class="tool__role">Motion &amp; VFX</span>
+        </li>
+        <li class="tool" data-reveal>
+          <span class="tool__logo"><img src="assets/logos/premiere-pro.svg" alt="" width="64" height="62" loading="lazy"></span>
+          <span class="tool__name">Premiere Pro</span><span class="tool__role">Editing</span>
+        </li>
+        <li class="tool" data-reveal>
+          <span class="tool__logo"><img src="assets/logos/blender.svg" alt="" width="78" height="64" loading="lazy"></span>
+          <span class="tool__name">Blender</span><span class="tool__role">3D &amp; CGI</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="cta" id="contact" aria-labelledby="cta-title">
+      <div class="cta__stage">
+        <div class="scene" data-scene="3" aria-hidden="true"><canvas></canvas></div>
+        <div class="cta__shade"></div>
+        <div class="cta__content">
+          <h2 class="cta__title" id="cta-title">
+            <span class="cta__line"><span class="cta__outline" aria-hidden="true">Let's make it</span><span class="cta__fill">Let's make it</span></span>
+            <span class="cta__line cta__line--red"><span class="cta__outline" aria-hidden="true">cinematic.</span><span class="cta__fill glitch" data-text="cinematic.">cinematic.</span></span>
+          </h2>
+          <p class="cta__sub">Got footage? Send it over and tell me what you have in mind. I'll get back to you with ideas.</p>
+          <ul class="socials">
+            <li>
+              <a class="social social--primary magnetic" href="https://www.instagram.com/arsalan_visualz/" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" class="fill"/></svg>
+                <span class="social__text"><span class="social__name">Instagram</span><span class="social__handle">@arsalan_visualz</span></span>
+              </a>
+            </li>
+            <li>
+              <a class="social magnetic" href="https://www.youtube.com/@ArsalanVisualz" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z" class="fill"/></svg>
+                <span class="social__text"><span class="social__name">YouTube</span><span class="social__handle">@ArsalanVisualz</span></span>
+              </a>
+            </li>
+            <li>
+              <a class="social magnetic" href="mailto:arsalanvisuals@gmail.com?subject=Video%20project" data-copy="arsalanvisuals@gmail.com" aria-label="Copy email address arsalanvisuals@gmail.com">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6l8.5 7 8.5-7"/></svg>
+                <span class="social__text"><span class="social__name">Email</span><span class="social__handle">arsalanvisuals@gmail.com</span></span>
+                <span class="copy-tip mono" aria-hidden="true"><span class="copy-tip__idle"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>Click to copy</span><span class="copy-tip__done"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Copied!</span></span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__mark glitch" data-text="Arsalan Visualz" aria-hidden="true">Arsalan Visualz</div>
+    <div class="footer__bar">
+      <span>© 2026 Arsalan Visualz</span>
+      <nav class="footer__links" aria-label="Footer">
+        <a href="https://www.instagram.com/arsalan_visualz/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.youtube.com/@ArsalanVisualz" target="_blank" rel="noopener">YouTube</a>
+        <a class="copyable" href="mailto:arsalanvisuals@gmail.com" data-copy="arsalanvisuals@gmail.com" aria-label="Copy email address arsalanvisuals@gmail.com">Email<span class="copy-tip mono" aria-hidden="true"><span class="copy-tip__idle"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>Click to copy</span><span class="copy-tip__done"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Copied!</span></span></a>
+      </nav>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <a class="m-cta" href="https://www.instagram.com/arsalan_visualz/" target="_blank" rel="noopener">DM me on Instagram <span aria-hidden="true">→</span></a>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+  <script src="script.js" defer></script>
+</body>
+</html>
